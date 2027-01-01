@@ -12,6 +12,9 @@ on:
       - onboarding/**
     branches:
       - main
+permissions:
+  contents: read
+  packages: read
 jobs:
   build:
     if: github.event_name != 'push'
@@ -26,7 +29,7 @@ jobs:
       - name: npm auth
         run: |
           npm config set @kashw2:registry https://npm.pkg.github.com/
-          npm config set //npm.pkg.github.com/:_authToken=${{ secrets.GH_TOKEN }}
+          npm config set //npm.pkg.github.com/:_authToken=${{ github.token }}
           npm config set registry https://registry.npmjs.org/
       - name: npm install
         run: npm ci --force
@@ -37,6 +40,9 @@ jobs:
   deploy:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: checkout
         uses: actions/checkout@v7
@@ -47,7 +53,7 @@ jobs:
       - name: npm auth
         run: |
           npm config set @kashw2:registry https://npm.pkg.github.com/
-          npm config set //npm.pkg.github.com/:_authToken=${{ secrets.GH_TOKEN }}
+          npm config set //npm.pkg.github.com/:_authToken=${{ github.token }}
           npm config set registry https://registry.npmjs.org/
       - name: npm install
         run: npm ci --force
@@ -60,7 +66,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GH_TOKEN }}
+          password: ${{ github.token }}
       - run: |
           docker build -t ghcr.io/kashw2/onboarding.faithfulknights.com:${{ github.sha }} -t ghcr.io/kashw2/onboarding.faithfulknights.com:latest -f Dockerfile .
           docker push ghcr.io/kashw2/onboarding.faithfulknights.com:${{ github.sha }}
