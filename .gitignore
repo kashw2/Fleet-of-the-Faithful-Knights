@@ -18,3 +18,7 @@
 **/coverage
 
 .npmrc
+
+# Superpowers output
+/docs/
+**/.superpowers/
