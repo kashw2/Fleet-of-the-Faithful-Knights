@@ -80,22 +80,22 @@ export abstract class AuthenticatedCrudEndpoint extends AuthenticatedEndpoint {
           switch (method) {
             case 'POST':
               this.create(req)
-                .map(res.send)
+                .map(v => res.send(v))
                 .recover((err: string) => ApiUtils.sendError(res, err, 500));
               break;
             case 'GET':
               this.read(req)
-                .map(res.send)
+                .map(v => res.send(v))
                 .recover((err: string) => ApiUtils.sendError(res, err, 500));
               break;
             case 'PUT':
               this.update(req)
-                .map(res.send)
+                .map(v => res.send(v))
                 .recover((err: string) => ApiUtils.sendError(res, err, 500));
               break;
             case 'DELETE':
               this.delete(req)
-                .map(res.send)
+                .map(v => res.send(v))
                 .recover((err: string) => ApiUtils.sendError(res, err, 500));
               break;
             default:

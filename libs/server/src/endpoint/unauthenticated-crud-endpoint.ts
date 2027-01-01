@@ -28,13 +28,13 @@ export abstract class UnauthenticatedCrudEndpoint extends UnauthenticatedEndpoin
    */
   mount(router: Router): void {
     // C - Create
-    router.post(this.getEndpoint(), this.runImpl);
+    router.post(this.getEndpoint(), (req: Request, res: Response) => this.runImpl(req, res));
     // R - Read
-    router.get(this.getEndpoint(), this.runImpl);
+    router.get(this.getEndpoint(), (req: Request, res: Response) => this.runImpl(req, res));
     // U - Update
-    router.put(this.getEndpoint(), this.runImpl);
+    router.put(this.getEndpoint(), (req: Request, res: Response) => this.runImpl(req, res));
     // D - Delete
-    router.delete(this.getEndpoint(), this.runImpl);
+    router.delete(this.getEndpoint(), (req: Request, res: Response) => this.runImpl(req, res));
   }
 
   /**
@@ -49,22 +49,22 @@ export abstract class UnauthenticatedCrudEndpoint extends UnauthenticatedEndpoin
       switch (this.getHTTPMethod(req)) {
         case 'POST':
           this.create(req)
-            .map(res.send)
+            .map(v => res.send(v))
             .recover((err: string) => ApiUtils.sendError(res, err, 500));
           break;
         case 'GET':
           this.read(req)
-            .map(res.send)
+            .map(v => res.send(v))
             .recover((err: string) => ApiUtils.sendError(res, err, 500));
           break;
         case 'PUT':
           this.update(req)
-            .map(res.send)
+            .map(v => res.send(v))
             .recover((err: string) => ApiUtils.sendError(res, err, 500));
           break;
         case 'DELETE':
           this.delete(req)
-            .map(res.send)
+            .map(v => res.send(v))
             .recover((err: string) => ApiUtils.sendError(res, err, 500));
           break;
         default:
