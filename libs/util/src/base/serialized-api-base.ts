@@ -19,7 +19,9 @@ export class SerializedApiBase extends ApiBase {
   ): Future<List<A>> {
     return this.sendRequest(endpoint, method, headers, body)
       .flatMap(FutureUtils.fromEither)
-      .map(v => serializer.fromJsonArray(v));
+      .flatMap(v => Array.isArray(v)
+        ? Future.pure(serializer.fromJsonArray(v))
+        : Future.raise(`Expected an array from ${endpoint}`));
   }
 
   sendRequestSerialized<A>(
