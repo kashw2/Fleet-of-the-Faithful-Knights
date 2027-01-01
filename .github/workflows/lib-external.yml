@@ -12,6 +12,9 @@ on:
       - libs/external/**
     branches:
       - main
+permissions:
+  contents: read
+  packages: read
 jobs:
   build:
     if: github.event_name != 'push'
@@ -26,7 +29,7 @@ jobs:
       - name: npm auth
         run: |
           npm config set @kashw2:registry https://npm.pkg.github.com/
-          npm config set //npm.pkg.github.com/:_authToken=${{ secrets.GH_TOKEN }}
+          npm config set //npm.pkg.github.com/:_authToken=${{ github.token }}
           npm config set registry https://registry.npmjs.org/
       - name: install globals
         run: npm install -g rimraf typescript
@@ -39,6 +42,9 @@ jobs:
   publish:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: checkout
         uses: actions/checkout@v7
@@ -49,7 +55,7 @@ jobs:
       - name: npm auth
         run: |
           npm config set @kashw2:registry https://npm.pkg.github.com/
-          npm config set //npm.pkg.github.com/:_authToken=${{ secrets.GH_TOKEN }}
+          npm config set //npm.pkg.github.com/:_authToken=${{ github.token }}
           npm config set registry https://registry.npmjs.org/
       - name: install globals
         run: npm install -g rimraf typescript
@@ -62,7 +68,7 @@ jobs:
       - name: publish
         uses: JS-DevTools/npm-publish@v4
         with:
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ github.token }}
           package: ./libs/external/package.json
           registry: https://npm.pkg.github.com/
           strategy: all
