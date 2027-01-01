@@ -3,7 +3,6 @@ import {None, Option, Some} from "funfix-core";
 import {DiscordGuildMember} from "@kashw2/lib-external";
 import {Map} from "immutable";
 import {OptionUtils} from "@kashw2/lib-util";
-import {DiscordOnboardingUtils} from "./discord-onboarding-utils";
 
 const discordRoleIdToGroupMap: Map<string, Group> = Map(
   {
@@ -103,8 +102,7 @@ export class DiscordOnboardingCandidate extends Candidate {
   getDiscordAvatar(): Option<string> {
     return this.member
       .getUser()
-      .flatMap(u => u.getAvatar())
-      .map(v => DiscordOnboardingUtils.fixForSql(v));
+      .flatMap(u => u.getAvatar());
   }
 
   getDiscordDiscriminator(): Option<string> {
@@ -123,8 +121,7 @@ export class DiscordOnboardingCandidate extends Candidate {
     return this.member
       .getUser()
       .flatMap(u => u.getUsername())
-      .orElse(this.member.getNick())
-      .map(v => DiscordOnboardingUtils.fixForSql(v));
+      .orElse(this.member.getNick());
   }
 
   getGroup(): Option<Group> {
