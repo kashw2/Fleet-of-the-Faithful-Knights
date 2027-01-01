@@ -81,4 +81,52 @@ describe('JsonSerializer', () => {
     const result = TestUserJsonSerializer.instance.fromJsonString(TestUserJsonSerializer.instance.toJsonString(new TestUser(Some('hello'), Some('world'))));
     t.expect(result).toEqual(Some(new TestUser(Some('hello'), Some('world'))));
   });
+
+  test('JsonSerializer should convert from non array to empty list', t => {
+    t.expect(TestUserJsonSerializer.instance.fromJsonArray({} as any).size).toBe(0);
+    t.expect(TestUserJsonSerializer.instance.fromJsonArray('abc' as any).size).toBe(0);
+  });
+
+  test('JsonSerializer should skip null array elements', t => {
+    const result = TestUserJsonSerializer.instance.fromJsonArray([null, testUserObject['test_user']] as any);
+    t.expect(result.toArray()).toEqual([new TestUser(Some('hello'), Some('world'))]);
+  });
+
+  test('JsonSerializer should not convert from an empty string', t => {
+    t.expect(TestUserJsonSerializer.instance.fromJsonString('').isEmpty()).toBe(true);
+  });
+
+  test('JsonSerializer should not convert from a malformed json string', t => {
+    t.expect(TestUserJsonSerializer.instance.fromJsonString('{bad').isEmpty()).toBe(true);
+  });
+
+  test('JsonSerializer should not convert from a null json string', t => {
+    t.expect(TestUserJsonSerializer.instance.fromJsonString('null').isEmpty()).toBe(true);
+  });
+
+  test('JsonSerializer should propagate fromJson errors from fromJsonString', t => {
+    class ThrowingJsonSerializer extends TestUserJsonSerializer {
+      fromJson(json: any): TestUser {
+        throw new Error('boom');
+      }
+    }
+
+    t.expect(() => new ThrowingJsonSerializer().fromJsonString('{}')).toThrow('boom');
+  });
+
+  test('JsonSerializer should convert from an object (impl)', t => {
+    const result = TestUserJsonSerializer.instance.fromJsonImpl(testUserObject['test_user']);
+    t.expect(result).toEqual(Some(new TestUser(Some('hello'), Some('world'))));
+  });
+
+  test('JsonSerializer should not convert from a non object (impl)', t => {
+    [null, undefined, 'abc', 1, []].forEach(v => {
+      t.expect(TestUserJsonSerializer.instance.fromJsonImpl(v).isEmpty()).toBe(true);
+    });
+  });
+
+  test('JsonSerializer should skip non object array elements', t => {
+    const result = TestUserJsonSerializer.instance.fromJsonArray(['abc', testUserObject['test_user']]);
+    t.expect(result.toArray()).toEqual([new TestUser(Some('hello'), Some('world'))]);
+  });
 });

@@ -1,5 +1,5 @@
 import {JsonBuilder} from './json-builder';
-import {Option} from "funfix-core";
+import {Option, Try} from "funfix-core";
 import {OptionUtils} from "./option-utils";
 import {List} from "immutable";
 
@@ -7,19 +7,25 @@ export abstract class JsonSerializer<A> {
 
   abstract fromJson(json: any): A;
 
-  public fromJsonArray(obj: object[] | undefined): List<A> {
-    return OptionUtils.toList(Option.of(obj))
-      .flatMap(o => OptionUtils.toList(...o.map(x => this.fromJsonImpl(x))));
+  /**
+   * Anything that isn't an array is treated as empty and elements that aren't objects are skipped
+   */
+  public fromJsonArray(obj: unknown): List<A> {
+    return Array.isArray(obj)
+      ? OptionUtils.flattenList(List(obj.map(x => this.fromJsonImpl(x))))
+      : List();
   }
 
-  public fromJsonImpl(value: any): Option<A> {
+  public fromJsonImpl(value: unknown): Option<A> {
     return Option.of(value)
+      .filter(v => typeof v === 'object' && !Array.isArray(v))
       .map(v => this.fromJson(v));
   }
 
   public fromJsonString(json: string): Option<A> {
     return Option.of(json)
-      .map(v => this.fromJson(JSON.parse(v)));
+      .flatMap(v => Try.of(() => JSON.parse(v)).toOption())
+      .flatMap(v => this.fromJsonImpl(v));
   }
 
   abstract toJson(value: A, builder: JsonBuilder): object;

@@ -22,11 +22,6 @@ export function parseString(s: unknown): Option<string> {
     });
 }
 
-function parseIterableSerialized<T>(i: unknown, serializer: JsonSerializer<T>): ReadonlyArray<T> {
-  return parseIterable(i)
-    .map(v => serializer.fromJson(v));
-}
-
 function parseIterable(i: unknown): ReadonlyArray<any> {
   // As of now we only expect iterables to come into this function as an array
   // As such we can assume it is always an array
@@ -37,11 +32,11 @@ function parseIterable(i: unknown): ReadonlyArray<any> {
 }
 
 export function parseListSerialized<A>(i: unknown, serializer: JsonSerializer<A>): List<A> {
-  return List(parseIterableSerialized(i, serializer));
+  return serializer.fromJsonArray(i);
 }
 
 export function parseSetSerialized<A>(i: unknown, serializer: JsonSerializer<A>): Set<A> {
-  return Set(parseIterableSerialized(i, serializer));
+  return serializer.fromJsonArray(i).toSet();
 }
 
 export function parseList(i: unknown): List<any> {
