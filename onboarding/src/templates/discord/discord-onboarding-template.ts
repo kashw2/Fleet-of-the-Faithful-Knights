@@ -26,7 +26,7 @@ export class DiscordOnboardingTemplate extends OnboardingTemplate {
       .pipe(map(v => OptionUtils.flattenList(v)))
       .pipe(switchMap(discordCandidates => {
         return from(ffkApi.candidate().sendReadRequestList(CandidateJsonSerializer.instance))
-          .pipe(map(cachedCandidates => discordCandidates.filter(dc => cachedCandidates.every(cc => cc.getDiscordId().equals(dc.getDiscordId())))));
+          .pipe(map(cachedCandidates => discordCandidates.filter(dc => !cachedCandidates.some(cc => cc.getDiscordId().equals(dc.getDiscordId())))));
       }))
       .pipe(tap(v => console.log(`Ingested ${v.size} Candidates`)))
       .pipe(switchMap(candidates => {
