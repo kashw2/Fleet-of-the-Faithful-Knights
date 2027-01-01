@@ -14,7 +14,6 @@ import {
   VoteJsonSerializer
 } from "@kashw2/lib-ts";
 import {Either} from "funfix-core";
-import {List} from "immutable";
 import {Future} from "funfix";
 
 export class DbUpdate {
@@ -26,42 +25,42 @@ export class DbUpdate {
     return (modifiedBy: string) => {
       return this.request.sendRequestSerialized(
         'ssp_json_UpdateCandidate',
-        List.of(
-          `@Json, = '${CandidateJsonSerializer.instance.toJsonString(candidate)}'`,
-          `@CandidateId = ${candidateId}`,
-          `@ModifiedBy = '${modifiedBy}'`,
-        ),
+        {
+          Json: CandidateJsonSerializer.instance.toJsonString(candidate),
+          CandidateId: candidateId,
+          ModifiedBy: modifiedBy,
+        },
         CandidateJsonSerializer.instance);
     };
   }
 
   updateGroup(group: Group): (modifiedBy: string) => Future<Either<string, Group>> {
     return (modifiedBy: string) => {
-      return this.request.sendRequestSerialized('ssp_json_UpdateGroup', List.of(`@Json = '${GroupJsonSerializer.instance.toJsonString(group)}'`, `@ModifiedBy = '${modifiedBy}'`), GroupJsonSerializer.instance);
+      return this.request.sendRequestSerialized('ssp_json_UpdateGroup', {Json: GroupJsonSerializer.instance.toJsonString(group), ModifiedBy: modifiedBy}, GroupJsonSerializer.instance);
     };
   }
 
   updatePermission(permission: Permission): (modifiedBy: string) => Future<Either<string, Permission>> {
     return (modifiedBy: string) => {
-      return this.request.sendRequestSerialized('ssp_json_UpdatePermission', List.of(`@Json = '${PermissionJsonSerializer.instance.toJsonString(permission)}'`, `@ModifiedBy = '${modifiedBy}'`), PermissionJsonSerializer.instance);
+      return this.request.sendRequestSerialized('ssp_json_UpdatePermission', {Json: PermissionJsonSerializer.instance.toJsonString(permission), ModifiedBy: modifiedBy}, PermissionJsonSerializer.instance);
     };
   }
 
   updateUser(user: User): (modifiedBy: string) => Future<Either<string, User>> {
     return (modifiedBy: string) => {
-      return this.request.sendRequestSerialized('ssp_json_UpdateUser', List.of(`@Json = '${UserJsonSerializer.instance.toJsonString(user)}'`, `@ModifiedBy = '${modifiedBy}'`), UserJsonSerializer.instance);
+      return this.request.sendRequestSerialized('ssp_json_UpdateUser', {Json: UserJsonSerializer.instance.toJsonString(user), ModifiedBy: modifiedBy}, UserJsonSerializer.instance);
     };
   }
 
   updateUserPermissionMapping(mapping: UserPermissionMapping): (modifiedBy: string) => Future<Either<string, UserPermissionMapping>> {
     return (modifiedBy: string) => {
-      return this.request.sendRequestSerialized('ssp_json_UpdateUserPermissionMapping', List.of(`@Json = '${UserPermissionMappingJsonSerializer.instance.toJsonString(mapping)}'`, `@ModifiedBy = '${modifiedBy}'`), UserPermissionMappingJsonSerializer.instance);
+      return this.request.sendRequestSerialized('ssp_json_UpdateUserPermissionMapping', {Json: UserPermissionMappingJsonSerializer.instance.toJsonString(mapping), ModifiedBy: modifiedBy}, UserPermissionMappingJsonSerializer.instance);
     };
   }
 
   updateVote(vote: Vote): (modifiedBy: string) => Future<Either<string, Vote>> {
     return (modifiedBy: string) => {
-      return this.request.sendRequestSerialized('ssp_json_UpdateVote', List.of(`@Json = '${VoteJsonSerializer.instance.toJsonString(vote)}'`, `@ModifiedBy = '${modifiedBy}'`), VoteJsonSerializer.instance);
+      return this.request.sendRequestSerialized('ssp_json_UpdateVote', {Json: VoteJsonSerializer.instance.toJsonString(vote), ModifiedBy: modifiedBy}, VoteJsonSerializer.instance);
     };
   }
 
