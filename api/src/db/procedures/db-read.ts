@@ -25,35 +25,35 @@ export class DbRead {
   }
 
   readBallots(): Future<Either<string, List<Ballot>>> {
-    return this.requests.sendRequestListSerialized('ssp_json_GetBallots', List(), BallotJsonSerializer.instance);
+    return this.requests.sendRequestListSerialized('ssp_json_GetBallots', {}, BallotJsonSerializer.instance);
   }
 
   readCandidates(): Future<Either<string, List<Candidate>>> {
-    return this.requests.sendRequestListSerialized('ssp_json_GetCandidates', List(), CandidateJsonSerializer.instance);
+    return this.requests.sendRequestListSerialized('ssp_json_GetCandidates', {}, CandidateJsonSerializer.instance);
   }
 
   readGroups(): Future<Either<string, List<Group>>> {
-    return this.requests.sendRequestListSerialized('ssp_json_GetGroups', List(), GroupJsonSerializer.instance);
+    return this.requests.sendRequestListSerialized('ssp_json_GetGroups', {}, GroupJsonSerializer.instance);
   }
 
   readPermissions(): Future<Either<string, List<Permission>>> {
-    return this.requests.sendRequestListSerialized('ssp_json_GetPermissions', List(), PermissionJsonSerializer.instance);
+    return this.requests.sendRequestListSerialized('ssp_json_GetPermissions', {}, PermissionJsonSerializer.instance);
   }
 
   readUserByDiscordId(discordId: string): Future<Either<string, User>> {
-    return this.requests.sendRequestSerialized('ssp_json_GetUser', List.of(`@DiscordId = '${discordId}'`), UserJsonSerializer.instance);
+    return this.requests.sendRequestSerialized('ssp_json_GetUser', {DiscordId: discordId}, UserJsonSerializer.instance);
   }
 
   readUserPermissionMappings(userId: string): Future<Either<string, List<UserPermissionMapping>>> {
-    return this.requests.sendRequestListSerialized('ssp_json_GetUserPermissionMappings', List.of(`@UserId = ${userId}`), UserPermissionMappingJsonSerializer.instance);
+    return this.requests.sendRequestListSerialized('ssp_json_GetUserPermissionMappings', {UserId: userId}, UserPermissionMappingJsonSerializer.instance);
   }
 
   readUsers(): Future<Either<string, List<User>>> {
-    return this.requests.sendRequestListSerialized('ssp_json_GetUsers', List(), UserJsonSerializer.instance);
+    return this.requests.sendRequestListSerialized('ssp_json_GetUsers', {}, UserJsonSerializer.instance);
   }
 
   readVotes(): Future<Either<string, List<Vote>>> {
-    return this.requests.sendRequestListSerialized('ssp_json_GetVotes', List(), VoteJsonSerializer.instance);
+    return this.requests.sendRequestListSerialized('ssp_json_GetVotes', {}, VoteJsonSerializer.instance);
   }
 
 }

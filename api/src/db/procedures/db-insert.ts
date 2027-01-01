@@ -28,11 +28,11 @@ export class DbInsert {
     return (modifiedBy: string) => {
       return this.requests.sendRequestSerialized(
         'ssp_json_InsertBallot',
-        List.of(
-          `@Json = '${BallotJsonSerializer.instance.toJsonString(ballot)}'`,
-          `@VoteId = '${voteId}'`,
-          `@ModifiedBy = '${modifiedBy}'`,
-        ),
+        {
+          Json: BallotJsonSerializer.instance.toJsonString(ballot),
+          VoteId: voteId,
+          ModifiedBy: modifiedBy,
+        },
         BallotJsonSerializer.instance
       );
     };
@@ -42,10 +42,10 @@ export class DbInsert {
     return (modifiedBy: string): Future<Either<string, Candidate>> => {
       return this.requests.sendRequestSerialized(
         'ssp_json_InsertCandidate',
-        List.of(
-          `@Json = '${CandidateJsonSerializer.instance.toJsonString(candidates)}'`,
-          `@ModifiedBy = '${modifiedBy}'`,
-        ),
+        {
+          Json: CandidateJsonSerializer.instance.toJsonString(candidates),
+          ModifiedBy: modifiedBy,
+        },
         CandidateJsonSerializer.instance
       );
     };
@@ -55,10 +55,10 @@ export class DbInsert {
     return (modifiedBy: string): Future<Either<string, List<Candidate>>> => {
       return this.requests.sendRequestListSerialized(
         'ssp_json_InsertCandidates',
-        List.of(
-          `@Json = '${CandidateJsonSerializer.instance.toJsonStringArray(candidates.toArray())}'`,
-          `@ModifiedBy = '${modifiedBy}'`,
-        ),
+        {
+          Json: CandidateJsonSerializer.instance.toJsonStringArray(candidates.toArray()),
+          ModifiedBy: modifiedBy,
+        },
         CandidateJsonSerializer.instance
       );
     };
@@ -68,10 +68,10 @@ export class DbInsert {
     return (modifiedBy: string): Future<Either<string, Group>> => {
       return this.requests.sendRequestSerialized(
         'ssp_json_InsertGroup',
-        List.of(
-          `@Json = '${GroupJsonSerializer.instance.toJsonString(group)}'`,
-          `@ModifiedBy = '${modifiedBy}'`,
-        ),
+        {
+          Json: GroupJsonSerializer.instance.toJsonString(group),
+          ModifiedBy: modifiedBy,
+        },
         GroupJsonSerializer.instance,
       );
     };
@@ -81,9 +81,10 @@ export class DbInsert {
     return (modifiedBy: string): Future<Either<string, Permission>> => {
       return this.requests.sendRequestSerialized(
         'ssp_json_InsertPermission',
-        List.of(
-          `@Json = '${PermissionJsonSerializer.instance.toJsonString(permission)}'`,
-          `@ModifiedBy = '${modifiedBy}'`),
+        {
+          Json: PermissionJsonSerializer.instance.toJsonString(permission),
+          ModifiedBy: modifiedBy,
+        },
         PermissionJsonSerializer.instance,
       );
     };
@@ -93,9 +94,10 @@ export class DbInsert {
     return (modifiedBy: string): Future<Either<string, User>> => {
       return this.requests.sendRequestSerialized(
         'ssp_json_InsertUser',
-        List.of(
-          `@Json = '${UserJsonSerializer.instance.toJsonString(user)}'`,
-          `@ModifiedBy = '${modifiedBy}'`),
+        {
+          Json: UserJsonSerializer.instance.toJsonString(user),
+          ModifiedBy: modifiedBy,
+        },
         UserJsonSerializer.instance,
       );
     };
@@ -105,10 +107,10 @@ export class DbInsert {
     return (modifiedBy: string): Future<Either<string, UserPermissionMapping>> => {
       return this.requests.sendRequestSerialized(
         'ssp_json_InsertUserPermissionMapping',
-        List.of(
-          `@Json = '${UserPermissionMappingJsonSerializer.instance.toJsonString(userPermissionMapping)}'`,
-          `@ModifiedBy = '${modifiedBy}'`,
-        ),
+        {
+          Json: UserPermissionMappingJsonSerializer.instance.toJsonString(userPermissionMapping),
+          ModifiedBy: modifiedBy,
+        },
         UserPermissionMappingJsonSerializer.instance,
       );
     };
@@ -118,10 +120,10 @@ export class DbInsert {
     return (modifiedBy: string): Future<Either<string, Vote>> => {
       return this.requests.sendRequestSerialized(
         'ssp_json_InsertVote',
-        List.of(
-          `@Json = '${VoteJsonSerializer.instance.toJsonString(vote)}'`,
-          `@ModifiedBy = '${modifiedBy}'`,
-        ),
+        {
+          Json: VoteJsonSerializer.instance.toJsonString(vote),
+          ModifiedBy: modifiedBy,
+        },
         VoteJsonSerializer.instance,
       );
     };

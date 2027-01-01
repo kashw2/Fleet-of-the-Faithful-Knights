@@ -1,6 +1,6 @@
 import {Either, Left, Right} from "funfix-core";
 import {List, Set} from "immutable";
-import {ConnectionPool, IRecordSet} from "mssql";
+import {ConnectionPool, IProcedureResult, IRecordSet} from "mssql";
 import {EitherUtils, JsonSerializer} from "@kashw2/lib-util";
 import {Database} from "./database";
 import {Future} from "funfix";
@@ -37,30 +37,38 @@ export class DbRequest {
     return Right(rs[0]);
   }
 
+  /**
+   * Values are always bound as parameters, never build SQL out of them
+   */
+  private execute(procedure: string, params: Record<string, string>): Future<IProcedureResult<any>> {
+    return this.getConnection()
+      .flatMap(connection => Future.fromPromise(
+        Object.entries(params)
+          .reduce((request, [name, value]) => request.input(name, value), connection.request())
+          .execute(procedure)
+      ));
+  }
+
   sendRequest(
     procedure: string,
-    params: List<string>,
+    params: Record<string, string>,
   ): Future<Either<string, IRecordSet<any>>> {
-    return this.getConnection()
-      .map(connection => connection.query(`${procedure} ${params.join(',').trim()}`))
-      .flatMap(Future.fromPromise)
+    return this.execute(procedure, params)
       .map(result => this.getJsonFromRecordSet(result.recordset));
   }
 
   sendRequestList(
     procedure: string,
-    params: List<string>,
+    params: Record<string, string>,
   ): Future<Either<string, List<any>>> {
-    return this.getConnection()
-      .map(connection => connection.query(`${procedure} ${params.join(',').trim()}`))
-      .flatMap(Future.fromPromise)
+    return this.execute(procedure, params)
       .map(result => this.getJsonFromRecordSet(result.recordset))
       .map(v => v.map(List));
   }
 
   sendRequestListSerialized<A>(
     procedure: string,
-    params: List<string>,
+    params: Record<string, string>,
     serializer: JsonSerializer<A>,
   ): Future<Either<string, List<A>>> {
     return this.sendRequestList(procedure, params)
@@ -69,7 +77,7 @@ export class DbRequest {
 
   sendRequestSerialized<A>(
     procedure: string,
-    params: List<string>,
+    params: Record<string, string>,
     serializer: JsonSerializer<A>,
   ): Future<Either<string, A>> {
     return this.sendRequest(procedure, params)
@@ -78,18 +86,16 @@ export class DbRequest {
 
   sendRequestSet<A>(
     procedure: string,
-    params: List<string>,
+    params: Record<string, string>,
   ): Future<Either<string, Set<any>>> {
-    return this.getConnection()
-      .map(connection => connection.query(`${procedure} ${params.join(',').trim()}`))
-      .flatMap(Future.fromPromise)
+    return this.execute(procedure, params)
       .map(result => this.getJsonFromRecordSet(result.recordset))
       .map(v => v.map(Set));
   }
 
   sendRequestSetSerialized<A>(
     procedure: string,
-    params: List<string>,
+    params: Record<string, string>,
     serializer: JsonSerializer<A>,
   ): Future<Either<string, Set<A>>> {
     return this.sendRequestSet(procedure, params)
