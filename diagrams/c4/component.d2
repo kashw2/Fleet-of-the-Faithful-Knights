@@ -1,0 +1,74 @@
+direction: right
+
+title: Fleet of the Faithful Knights Component Diagram {
+  shape: text
+  near: top-center
+  style.font-size: 28
+}
+
+User: {shape: person}
+Candidate: {shape: person}
+
+GCP: Google Cloud Platform {shape: cloud}
+GitHub
+Discord: Discord API
+MSSQL: {
+  shape: cylinder
+  live
+  dev
+}
+
+ContainerRegistry: Container Registry
+CloudRun: Cloud Run
+NPMRegistry: NPM Package Registry
+
+LibTs: "@ffk/lib-ts"
+LibUtil: "@ffk/lib-util"
+LibServer: "@ffk/lib-server"
+LibExternal: "@ffk/lib-external"
+
+API
+Onboarding: Onboarding Server
+Panel: Voting Panel
+
+GCP -> ContainerRegistry
+GCP -> CloudRun
+ContainerRegistry -> CloudRun
+GitHub -> NPMRegistry
+
+CloudRun -> API
+CloudRun -> Onboarding
+CloudRun -> Panel
+
+MSSQL -> API
+
+Discord -> API
+Discord -> Onboarding
+
+Panel -> ContainerRegistry
+Onboarding -> ContainerRegistry
+API -> ContainerRegistry
+
+Onboarding -> API
+API <-> Panel
+
+LibTs -> NPMRegistry
+LibServer -> NPMRegistry
+LibExternal -> NPMRegistry
+LibUtil -> NPMRegistry
+
+LibUtil -> LibTs
+LibUtil -> LibServer
+LibUtil -> LibExternal
+
+LibTs -> Onboarding
+LibTs -> API
+LibTs -> Panel
+
+LibServer -> API
+LibServer -> Onboarding
+
+LibExternal -> Onboarding
+
+User -> Panel
+Candidate -> Onboarding

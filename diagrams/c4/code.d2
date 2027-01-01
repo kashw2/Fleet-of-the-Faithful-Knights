@@ -1,0 +1,196 @@
+title: Fleet of the Faithful Knights Code Diagram {
+  shape: text
+  near: top-center
+  style.font-size: 28
+}
+
+Enum: {
+  shape: class
+  "id": "Option<Number>"
+  "label": "Option<String>"
+  "value": "Option<String>"
+
+  # Getter Methods
+  "+getId()": ""
+  "+getLabel()": ""
+  "+getValue()": ""
+}
+
+User: {
+  shape: class
+  "id": "Option<Number>"
+  "discordId": "Option<String>"
+  "discordDiscriminator": "Option<String>"
+  "username": "Option<String>"
+  "locale": "Option<String>"
+  "avatar": "Option<String>"
+  "token": "Option<String>"
+  "group": "Option<String>"
+  "permissions": "Option<Enum>"
+  "memberSince": "Option<Moment>"
+
+  # Getter Methods
+  "+getId()": ""
+  "+getDiscordId()": ""
+  "+getDiscordDiscriminator()": ""
+  "+getUsername()": ""
+  "+getLocale()": ""
+  "+getAvatar()": ""
+  "+getToken()": ""
+  "+getGroup()": ""
+  "+getPermissions()": ""
+  "+getMemberSince()": ""
+
+  # Comparison Methods
+  "+isCompanionAtArms()": ""
+  "+isDeveloper()": ""
+  "+isGenericKnight()": ""
+  "+isGenericSergeant()": ""
+  "+isGrandMaster()": ""
+  "+isGuest()": ""
+  "+isKnight()": ""
+  "+isKnightCommander()": ""
+  "+isKnightLieutenant()": ""
+  "+isMasterCommander()": ""
+  "+isSergeant()": ""
+  "+isSergeantFirstClass()": ""
+  "+isSpecial()": ""
+  "+isSquire()": ""
+  "+isUnverifiedDeveloper()": ""
+
+  # Other Methods
+  "+withoutToken()": ""
+  "+hasAllPermissions()": ""
+  "+hasOneOfPermissions()": ""
+  "+hasPermission()": ""
+  "+isEmpty()": ""
+}
+
+Comment: {
+  shape: class
+  "id": "Option<Number>"
+  "user": "Option<User>"
+  "content": "Option<String>"
+  "createdDate": "Option<Moment>"
+
+  # Getter Methods
+  "+getId()": ""
+  "+getUser()": ""
+  "+getContent()": ""
+  "+getCreatedDate()": ""
+
+  # Other Methods
+  "+forCommentWriting()": ""
+  "+getUserId()": ""
+  "+getUsername()": ""
+}
+
+Candidate: {
+  shape: class
+  "id": "Option<Number>"
+  "discordId": "Option<String>"
+  "discordUsername": "Option<String>"
+  "avatar": "Option<String>"
+  "group": "Option<Group>"
+  "memberSince": "Option<Moment>"
+
+  # Getter Methods
+  "+getId()": ""
+  "+getDiscordId()": ""
+  "+getDiscordUsername()": ""
+  "+getAvatar()": ""
+  "+getMemberSince()": ""
+
+  # Other Methods
+  "+fromDiscordGuildMember()": ""
+  "+fromDiscordGuildMembers()": ""
+  "+getSanitizedDiscordUsername()": ""
+  "+getSanitizedMemberSince()": ""
+}
+
+Vote: {
+  shape: class
+  "id": "Option<Number>"
+  "sponsor": "Option<User>"
+  "candidate": "Option<Candidate>"
+  "group": "Option<String>"
+  "notes": "Option<String>"
+  "voters": "Set<Voter>"
+  "status": "Option<Boolean>"
+  "comments": "List<Comment>"
+  "createdDate": "Option<Moment>"
+
+  # Getter Methods
+  "+getId()": ""
+  "+getSponsor()": ""
+  "+getCandidate()": ""
+  "+getGroup()": ""
+  "+getNotes()": ""
+  "+getVoters()": ""
+  "+getStatus()": ""
+  "+getComments()": ""
+  "+getCreatedDate()": ""
+  "+getCandidateName()": ""
+  "+getFormattedCreatedDate(format)": ""
+  "+getSponsorId()": ""
+  "+getSponsorUsername()": ""
+
+  # Other Methods
+  "+forVoteCreation()": ""
+  "+hasFailed()": ""
+  "+hasPassed()": ""
+  "+isCAAVote()": ""
+  "+isEmpty()": ""
+  "+isKnightCommanderVote()": ""
+  "+isKnightLieutenantVote()": ""
+  "+isKnightVote()": ""
+  "+isSergeantFirstClassVote()": ""
+  "+isSergeantVote()": ""
+  "+isSquireVote()": ""
+  "+shouldBeInKnightVoting()": ""
+  "+shouldBeInSergeantVoting()": ""
+}
+
+Voter: {
+  shape: class
+  "id": "Option<number>"
+  "user": "Option<User>"
+  "response": "Option<String>"
+
+  # Getter Methods
+  "+getId()": ""
+  "+getUser()": ""
+  "+getResponse()": ""
+  "+getVoterUsername()": ""
+
+  # Other Methods
+  "+didAffirm()": ""
+  "+didDeny()": ""
+}
+
+News: {
+  shape: class
+  "id": "Option<Number>"
+  "user": "Option<User>"
+  "content": "Option<String>"
+  "title": "Option<String>"
+  "date": "Option<Moment>"
+
+  # Getter Methods
+  "+getContent()": ""
+  "+getDate()": ""
+  "+getId()": ""
+  "+getTitle()": ""
+  "+getUser()": ""
+  "+getUserGroup()": ""
+  "+getUsername()": ""
+}
+
+Enum -> User
+User -> Comment
+User -> Voter
+User -> Vote
+Voter -> Vote
+Comment -> Vote
+Candidate -> Vote
+User -> News

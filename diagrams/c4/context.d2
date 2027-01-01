@@ -1,0 +1,19 @@
+direction: down
+
+title: Fleet of the Faithful Knights Context Diagram {
+  shape: text
+  near: top-center
+  style.font-size: 28
+}
+
+User: {shape: person}
+Voters: {shape: person}
+Candidate: {shape: person}
+
+Panel
+Vote: Vote Process
+
+User -> Panel: User creates vote for Candidate
+Panel -> Vote: Vote is created
+Voters -> Vote: Observers vote on created vote
+Vote -> Candidate: Vote either succeeds or is denied

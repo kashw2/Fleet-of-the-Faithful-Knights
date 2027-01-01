@@ -1,0 +1,51 @@
+direction: down
+
+title: Fleet of the Faithful Knights Solution Diagram {
+  shape: text
+  near: top-center
+  style.font-size: 28
+}
+
+classes: {
+  frontend: {
+    style.fill: white
+  }
+  backend: {
+    style.fill: lightgrey
+  }
+  # External to FFK
+  external: {
+    style.fill: yellow
+  }
+  # Cloud hosts the target
+  hosts: {
+    target-arrowhead.shape: circle
+  }
+}
+
+User: Authorised User {shape: person}
+Candidate: {shape: person}
+
+Panel: FFK Panel {class: frontend}
+API: {class: backend}
+Onboarding: Onboarding Server {class: backend}
+
+Providers: {
+  Discord: Discord API {class: external}
+  MSSQL: {shape: cylinder}
+  Cloud: Google Cloud Platform {shape: cloud}
+}
+
+Providers.Cloud -> Panel: {class: hosts}
+Providers.Cloud -> API: {class: hosts}
+Providers.Cloud -> Onboarding: {class: hosts}
+
+Providers.MSSQL -- API
+
+Providers.Discord -> Onboarding
+Providers.Discord -> API
+Onboarding <-> API
+API <-> Panel
+
+Candidate -> Onboarding
+User -> Panel
