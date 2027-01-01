@@ -59,7 +59,8 @@ export function parseDate(v: unknown): Option<moment.Moment> {
         case 'number':
         case 'string':
           return Option.of(d)
-            .map(x => moment(x));
+            .map(x => moment(x))
+            .filter(m => m.isValid());
         default:
           return None;
       }
